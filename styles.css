@@ -491,9 +491,9 @@ body[data-person] .profile-photo {
   top: 24px;
 }
 /* News archive */
-.news-archive .nav-wrap { position: relative; border-bottom: 1px solid var(--line); }
-.news-archive .nav-links [aria-current] { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .35em; }
-.news-archive main { padding-block: clamp(48px, 7vw, 108px); }
+:is(.news-archive, .publications-archive) .nav-wrap { position: relative; border-bottom: 1px solid var(--line); }
+:is(.news-archive, .publications-archive) .nav-links [aria-current] { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .35em; }
+:is(.news-archive, .publications-archive) main { padding-block: clamp(48px, 7vw, 108px); }
 .archive-years { display: flex; gap: 1.5rem; margin-top: 2rem; }
 .archive-years a, .archive-entry p a, .news-item h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .archive-year { padding-top: clamp(44px, 6vw, 80px); }
@@ -503,10 +503,21 @@ body[data-person] .profile-photo {
 .archive-entry p { max-width: 68ch; line-height: 1.65; }
 .archive-entry img { width: 100%; height: auto; max-height: 34rem; object-fit: contain; object-position: top left; border-radius: 8px; }
 @media (max-width: 960px) {
-  .news-archive .nav { flex-wrap: wrap; }
-  .news-archive .nav-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  :is(.news-archive, .publications-archive) .nav { flex-wrap: wrap; }
+  :is(.news-archive, .publications-archive) .nav-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 }
 @media (max-width: 700px) {
   .archive-entry { grid-template-columns: 1fr; }
   .archive-entry img { max-height: 26rem; }
 }
+
+.publications-archive .archive-years { flex-wrap: wrap; gap: .6rem 1.4rem; }
+.publication-group { max-width: 90ch; padding-top: 2rem; }
+.journals-heading { margin-top: 4rem; }
+.group-heading { margin: 0 0 .75rem; font-size: 1.8rem; }
+.publication { display: flow-root; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.publication h3, .publication h4 { margin: 0; line-height: 1.25; font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 560; }
+.publication p { margin: .55rem 0 0; }
+.publication-authors { color: var(--muted); }
+.publication a { text-decoration: underline; text-underline-offset: .15em; }
+.publication-cover { float: right; width: clamp(64px, 12vw, 96px); margin: 0 0 1rem 1rem; }
