@@ -21,8 +21,6 @@
     .research-page .simple-card p { color: #625a5b; line-height: 1.65; margin: 0 0 16px; }
     .research-page .simple-card p:last-child { margin-bottom: 0; }
     .research-page .research-link { display: inline-block; font-size: .9rem; font-weight: 600; color: #2b9093; text-decoration: underline; text-underline-offset: 4px; margin-top: 8px; }
-    .research-page footer { padding: 30px 0; }
-    .research-page .footer-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
     @media (max-width: 560px) {
       .research-page .page-hero { padding-bottom: 44px; }
       .research-page .simple-card { padding: 25px; }
@@ -63,6 +61,14 @@
       max-width: min(180px, 42%);
       max-height: 105px;
       object-fit: contain;
+    }
+    #precise h3 { text-wrap: balance; }
+    #precise .project-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+    #precise .research-logos img { width: 250px; max-width: 100%; }
+    @media (min-width: 901px) {
+      #precise, #perturbation-catalogue { display: flex; flex-direction: column; }
+      #precise .project-links, #perturbation-catalogue .research-link { margin-top: auto; align-self: flex-start; }
+      #precise .research-logos { min-height: 130px; }
     }
     #crispr-methods { display: flex; flex-direction: column; min-width: 0; }
     #crispr-methods .research-link { align-self: flex-start; }
@@ -106,7 +112,7 @@
     .research-page .research-figure img { display: block; width: 100%; height: auto; }
     .research-page .research-figure figcaption { margin-top: 12px; font-size: .8rem; color: #706f6f; line-height: 1.5; }
     .research-page .research-figure figcaption a { color: #2b9093; text-decoration: underline; text-underline-offset: 3px; }
-    .research-page .visual-credit { color: #c7c1c1; font-size: .76rem; margin: 18px 0 0; }
+    .research-page .visual-credit { color: var(--muted); font-size: .76rem; margin: 18px 0 0; }
     .research-page .visual-credit a { text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 560px) {
       .research-page .research-art { min-height: 170px; }
@@ -254,10 +260,26 @@ body .site-notice .legacy-link:focus-visible {
 </article>
 <article class="simple-card" id="repositioning"><div class="research-art"><img src="research-assets/drug-repositioning.png" alt="A capsule surrounded by circular arrows, illustrating drug repositioning" width="274" height="330" loading="lazy" decoding="async" class=""></div><div class="eyebrow">Drug repositioning</div><h3>New therapeutic opportunities for existing compounds</h3><p>We integrate disease profiles with the molecular responses induced by drugs to identify opportunities for repurposing existing compounds. Our analyses span transcriptomics, proteomics, single-cell and spatial data, looking for responses that could counter disease-associated changes.</p><p>We explore graph-based methods, representation learning and causal inference to move beyond simple signature matching. Predictions are prioritised for mechanistic plausibility and experimental follow-up with collaborators.</p></article>
 <article class="simple-card" id="ageing"><div class="research-art"><img src="research-assets/cancer-ageing.png" alt="An older person beside a cluster of cancer cells" width="353" height="330" loading="lazy" decoding="async" class=""></div><div class="eyebrow">Cancer and ageing</div><h3>How does biological age reshape cancer vulnerability?</h3><p>We investigate how ageing changes cellular fitness, genetic dependencies and responses to perturbation. By combining functional genomics, multi-omic profiling and machine learning, we aim to uncover the molecular programmes linking ageing to cancer development and therapeutic response.</p><p>A particular focus is the development of ageing clocks and predictive models that capture biological age and help identify vulnerabilities emerging during ageing.</p></article></div></div></section>
-<section class="research-section" aria-labelledby="collaborations-title"><div class="container"><div class="research-section-heading"><div class="eyebrow">Collaborative projects</div><h2 class="section-title" id="collaborations-title">Shared data. Broader possibilities.</h2></div><div class="grid-list"><article class="simple-card" id="perturbation-catalogue"><div class="eyebrow">Open Targets</div><h3>A unified view of genetic perturbation</h3><p>Within the Perturbation Catalogue project, we harmonise and meta-analyse CRISPR datasets from diverse studies. We develop target-prioritisation approaches for cancer, neurodegeneration and other diseases, using shared perturbation evidence to investigate gene function and genetic vulnerabilities.</p><a class="research-link" href="https://www.opentargets.org/">Open Targets <span aria-hidden="true">↗</span></a><div class="research-logos"><img src="research-assets/open-targets.png" alt="Open Targets" width="323" height="333" loading="lazy" decoding="async" class=""></div></article>
+<section class="research-section" aria-labelledby="collaborations-title"><div class="container"><div class="research-section-heading"><div class="eyebrow">Collaborative projects</div><h2 class="section-title" id="collaborations-title">Shared data. Broader possibilities.</h2></div><div class="grid-list">
+<article class="simple-card" id="precise">
+  <div class="eyebrow">PRECISE · European consortium</div>
+  <h3>From mapping cancer dependencies to predicting them</h3>
+  <p>Co-founded by Francesco Iorio, PRECISE brings together research groups across Europe to uncover the principles governing cancer vulnerabilities.</p>
+  <p>By integrating large-scale perturbation experiments, molecular profiling and computational modelling, we aim to predict genetic dependencies and synthetic lethal interactions in previously unexplored tumour contexts.</p>
+  <div class="project-links">
+    <a class="research-link" href="https://precise-eu.org/">Explore PRECISE <span aria-hidden="true">↗</span></a>
+    <a class="research-link" href="https://www.nature.com/articles/s41588-026-02658-z">Nature Genetics commentary <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="research-logos">
+    <img src="research-assets/precise.png" alt="PRECISE Consortium" width="2010" height="500" loading="lazy" decoding="async">
+  </div>
+</article>
+<article class="simple-card" id="perturbation-catalogue"><div class="eyebrow">Open Targets</div><h3>A unified view of genetic perturbation</h3><p>Within the Perturbation Catalogue project, we harmonise and meta-analyse CRISPR datasets from diverse studies. We develop target-prioritisation approaches for cancer, neurodegeneration and other diseases, using shared perturbation evidence to investigate gene function and genetic vulnerabilities.</p><a class="research-link" href="https://www.opentargets.org/">Open Targets <span aria-hidden="true">↗</span></a><div class="research-logos"><img src="research-assets/open-targets.png" alt="Open Targets" width="323" height="333" loading="lazy" decoding="async" class=""></div></article>
 <article class="simple-card" id="neurocov"><div class="eyebrow">Horizon Europe — NeuroCOV</div><h3>Drug repositioning for the neurological effects of COVID-19</h3><p>We develop computational methods that integrate gene-expression profiles from NeuroCOVID patient blood samples with public post-perturbation datasets. Pattern matching and machine learning help prioritise approved drugs that could counter disease-associated molecular changes.</p><a class="research-link" href="https://neurocov.eu/">NeuroCOV consortium <span aria-hidden="true">↗</span></a><div class="research-logos"><img src="research-assets/neurocov.png" alt="NeuroCOV" width="1280" height="1275" loading="lazy" decoding="async" class=""><img src="research-assets/european-commission.png" alt="European Commission" width="854" height="630" loading="lazy" decoding="async" class=""></div></article>
-<article class="simple-card" id="adc"><div class="eyebrow">SEMM / Nerviano Medical Sciences</div><h3>Prioritising targets for antibody–drug conjugates</h3><p>We integrate genomic, transcriptomic and proteomic data to identify cancer-specific cell-surface targets for antibody–drug conjugates. This work aims to prioritise target–payload combinations and investigate how tumour heterogeneity and dependency signals can inform their efficacy and selectivity.</p><div class="research-logos"><img src="research-assets/nerviano-medical-sciences.png" alt="Nerviano Medical Sciences" width="573" height="323" loading="lazy" decoding="async" class=""><img src="research-assets/semm.jpg" alt="European School of Molecular Medicine" width="200" height="140" loading="lazy" decoding="async" class=""></div></article></div></div></section>
+<article class="simple-card" id="adc"><div class="eyebrow">SEMM / Nerviano Medical Sciences</div><h3>Prioritising targets for antibody–drug conjugates</h3><p>We integrate genomic, transcriptomic and proteomic data to identify cancer-specific cell-surface targets for antibody–drug conjugates. This work aims to prioritise target–payload combinations and investigate how tumour heterogeneity and dependency signals can inform their efficacy and selectivity.</p><div class="research-logos"><img src="research-assets/nerviano-medical-sciences.png" alt="Nerviano Medical Sciences" width="573" height="323" loading="lazy" decoding="async" class=""><img src="research-assets/semm.jpg" alt="European School of Molecular Medicine" width="200" height="140" loading="lazy" decoding="async" class=""></div></article></div>
+<p class="visual-credit">Research illustrations created with <a href="https://www.biorender.com/">BioRender</a>.</p>
+</div></section>
 </main>
-<footer><div class="container"><div class="footer-bottom"><span>© 2026 Iorio Lab</span><span>Human Technopole · Milan</span></div><p class="visual-credit">Research illustrations created with <a href="https://www.biorender.com/">BioRender</a>.</p></div></footer>
+<footer><div class="container people-footer"><span>© 2026 Iorio Lab</span><span>Human Technopole · Milan</span></div></footer>
 </body>
 </html>

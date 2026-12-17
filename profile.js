@@ -1,5 +1,21 @@
 const profiles={
-  "francesco-iorio":{name:"Francesco Iorio",role:"Group Leader",image:"francesco-iorio-full.jpg",bio:["Biography to be added."]},
+  "francesco-iorio":{
+    name:"Francesco Iorio",role:"Senior Research Group Leader",image:"francesco-iorio-full.jpg",
+    bio:[
+      "Francesco Iorio leads an interdisciplinary group at Human Technopole’s Centre for Computational Biology in Milan, Italy. His team combines computational biology with experimental functional genomics to understand why certain tumours depend on particular genes and how those dependencies can reveal new therapeutic targets.",
+      "After earning a PhD in Computer Science, Francesco spent nearly a decade at EMBL’s European Bioinformatics Institute (EMBL–EBI) and the Wellcome Sanger Institute in Cambridge, UK. At Sanger, he led the Cancer Dependency Map Analytics Team.",
+      "He helped build some of the largest international resources for cancer dependency mapping and pharmacogenomics. He also pioneered computational methods to interpret genome-wide CRISPR screens, prioritise therapeutic targets and predict drug response.",
+      "With support from an ERC Consolidator Grant and other competitive funding, Francesco brought experimental and computational research together in his lab in 2024. The team now combines large-scale CRISPR screens with multi-omics data and machine learning to identify the genetic and molecular factors that shape cancer vulnerabilities, treatment response and drug resistance.",
+      "Francesco is a founder of PRECISE, a pan-European consortium working to predict cancer vulnerabilities. He serves on its Leadership Board and leads its scientific activities at Human Technopole. He is also a founding member of the Virtual Evolving Cancer Cell (VEC3) consortium and the founder and organiser of the European Cancer Dependency Map Symposium.",
+      "His 84 peer-reviewed publications include articles in Nature, Cell, Nature Genetics and Cancer Cell. Together, they have received more than 27,000 citations.",
+      "His long-term goal is to make predictive functional genomics a foundation for precision oncology and accelerate the discovery and development of new cancer therapies."
+    ],
+    links:[
+      {label:"PRECISE profile",href:"https://precise-eu.org/members/francesco-iorio/"},
+      {label:"Google Scholar",href:"https://scholar.google.com/citations?user=IbQpSTcAAAAJ&hl=en"},
+      {label:"LinkedIn",href:"https://www.linkedin.com/in/francesco-iorio-bb063a47/"}
+    ]
+  },
   "ottavio-croci":{name:"Ottavio Croci",role:"Senior Data Scientist",image:"ottavio-croci-full.jpg",bio:["Ottavio is a senior data scientist in the Iorio lab. He graduated in biotechnology from San Raffaele university in Milan. Then he got a PhD in Computational biology from the european school of molecular medicine (SEMM) and he continued for the following 5 years as a postdoc.","Since November 2023, he joined the Iorio lab as senior data scientist. He gives computational support to other lab members in their different projects as well as carry on external collaborations."]},
   "vanessa-spagnolo":{name:"Vanessa Spagnolo",role:"Senior Lab Technician",image:"vanessa-spagnolo-full.jpg",bio:["I graduated in 2013 in Germany as a Human- and Molecular Biologist with specialisation in Structural Biology. After national (Germany) and international (Thailand) internships in the biochemical and biotechnological field, I started in 2014 as a structural biologist at the IFOM institute (Istituto FIRC di Oncologia Molecolare) in Milan, where I later entered the SEMM PhD program. During my PhD in pre-clinical cancer research I focused on dietary interventions during breast cancer therapy. After my PhD I traveled around the globe and followed volunteering activities in Italy, Tanzania and Jordan. In 2020 I did my Post Doc at the Italian Institute of Technology (IIT) in Milan, studying together with physicists and material scientists the mechanical stimulation of non-excitatory cells.","Since Summer 2024 I work as a wet lab technician in Francesco's group helping with the start-up of his wet lab and supporting our Post Docs with their projects."]},
   "athanasios-oikonomou":{name:"Athanasios Oikonomou",role:"Postdoctoral Fellow",image:"athanasios-oikonomou-full.jpg",bio:["Athanasios completed an MSc in Immunology and Inflammation at the University of Copenhagen, Denmark, conducting his master’s thesis at AstraZeneca in Gothenburg, Sweden. He then joined the \"Age-related Changes in Hematopoiesis\" (ARCH) Marie-Sklodowska Curie Actions doctoral network, bringing him to Monza, Italy, for a PhD in Molecular and Translational Medicine (DIMET) at the University of Milan-Bicocca and Fondazione Tettamanti. His doctoral research centered on ex-vivo high-throughput drug screening on pediatric leukemia samples to identify precision medicine therapies for high-risk subgroups. Passionate about multidisciplinary work and enthusiastic to expand beyond his comfort zone, he enjoys to integrate both experimental and computational approaches in his works across Immunology, Hemato-oncology and Precision Medicine.","Since November 2023, Athanasios has been a Postdoctoral Fellow in the Iorio group at Human Technopole, working on projects that combine both wet and dry lab tasks, while also contributing to supervision of junior members, communication with external collaborators, laboratory management and administrative support. His current projects involve a CRISPR-enhanced assessment of mutational Variants of Unknown Significance (VUS) and the study of the role of Cancer Associated Fibroblasts (CAFs) in breast cancer drug resistance."]},
@@ -35,10 +51,26 @@ if(profile){
     media.appendChild(placeholder);
   }
   const bio=document.querySelector("#profile-bio");
-  profile.bio.forEach((text,index)=>{
+  profile.bio.forEach(text=>{
     const p=document.createElement("p");
     p.textContent=text;
-    if(slug==="francesco-iorio"&&index===0)p.className="profile-status";
     bio.appendChild(p);
   });
+  if(profile.links?.length){
+    const links=document.createElement("nav");
+    links.className="hero-actions";
+    links.setAttribute("aria-label","External profiles");
+    for(const {label,href} of profile.links){
+      const link=document.createElement("a");
+      link.className="btn secondary";
+      link.href=href;
+      link.textContent=label;
+      const arrow=document.createElement("span");
+      arrow.setAttribute("aria-hidden","true");
+      arrow.textContent="↗";
+      link.appendChild(arrow);
+      links.appendChild(link);
+    }
+    bio.appendChild(links);
+  }
 }
