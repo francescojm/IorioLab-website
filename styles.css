@@ -122,8 +122,6 @@ img,svg{display:block;max-width:100%}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:70px;align-items:end}
 
-.hero .hero-copy .eyebrow{margin-bottom:25px}
-
 .hero .lede{margin:32px 0 0}
 
 .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
@@ -390,6 +388,44 @@ footer{background:var(--ink);color:white;padding:70px 0 35px}.footer-grid{displa
 
  .hero-with-bg .hero-copy{padding-bottom:165px}
 
+}
+
+/* Homepage navigation and hero typography */
+:where(body:has(> main > .hero)) .nav-wrap {
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: .3s ease;
+}
+:where(body:has(> main > .hero)) .brand { flex: 0 0 auto; }
+:where(body:has(> main > .hero)) .brand img { width: auto; }
+:where(body:has(> main > .hero)) .nav-links a:hover { text-decoration: none; }
+:where(body:has(> main > .hero)) .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -6px;
+  height: 1px;
+  background: var(--teal);
+  transition: .2s ease;
+}
+:where(body:has(> main > .hero)) .nav-links a:hover::after { right: 0; }
+@media (min-width: 901px) and (max-width: 960px) {
+  :where(body:has(> main > .hero)) .nav { flex-wrap: nowrap; gap: 24px; }
+  :where(body:has(> main > .hero)) .nav-links { flex-wrap: nowrap; gap: 28px; font-size: .92rem; }
+}
+
+.hero .eyebrow { font-size: .90rem; letter-spacing: .13em; margin-bottom: 18px; }
+.hero .display { font-size: clamp(3.2rem, 6.2vw, 6.65rem); line-height: .94; letter-spacing: -.058em; }
+@media (max-width: 900px) {
+  .hero .eyebrow { font-size: .86rem; }
+  .hero .display { font-size: clamp(3.15rem, 12.6vw, 5.25rem); }
+}
+@media (max-width: 560px) {
+  .hero .eyebrow { font-size: .82rem; letter-spacing: .12em; }
+  .hero .display { font-size: clamp(2.9rem, 11.8vw, 4.15rem); line-height: .96; }
 }
 
 /* Profile page layout */
