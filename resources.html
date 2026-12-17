@@ -16,18 +16,9 @@
 @media (max-width: 700px) {
   .site-notice-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
 }
-@media (max-width: 560px) { .brand { width: 116px; } }
-
 
 body { background:#f6f6f5 }
-.nav-wrap { position:static; background:inherit }
-.brand { width:138px }
-.nav-links [aria-current] { text-decoration:underline; text-decoration-color:#2b9093; text-underline-offset:6px }
-.nav-links [aria-disabled]::after { display:none }
 a:focus-visible { outline:3px solid #197578; outline-offset:4px }
-.intro { padding:clamp(38px,5vw,76px) 0 0 }
-.intro h1 { font-size:clamp(2.5rem,5vw,4.8rem); line-height:1.04; letter-spacing:-.055em; font-weight:550; margin:16px 0 22px; max-width:22ch; text-wrap:balance }
-.intro p { font-size:clamp(1rem,1.35vw,1.25rem); color:#51494a; max-width:66ch }
 .jump, .actions, .partners { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px }
 .jump { margin-top:28px }
 .jump a,.actions a { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #dadbd7; border-radius:24px; font-size:.87rem; font-weight:500; line-height:1.35; min-height:42px }
@@ -53,8 +44,6 @@ a:focus-visible { outline:3px solid #197578; outline-offset:4px }
 footer { padding:32px 0 }
 .footer-bottom { margin:0; padding:0; border:0 }
 @media(max-width:960px){
- .nav,.nav-links { display:flex; flex-wrap:wrap; gap:10px 18px }
- .nav-links { font-size:.86rem }
  .catalog { grid-template-columns:repeat(2,minmax(0,1fr)) }
  .tool:last-child:nth-child(odd) { grid-column:1/-1 }
 }
@@ -63,7 +52,6 @@ footer { padding:32px 0 }
  .mark { height:86px }
  .jump { gap:8px }
  .jump a { font-size:.8rem; padding:9px 11px }
- .intro h1 { font-size:clamp(2rem,9vw,3rem) }
  .partners { align-items:flex-start; flex-direction:column }
 }
 </style></head><body>
@@ -85,7 +73,7 @@ footer { padding:32px 0 }
 </header>
 <main>
 <div class="container">
-<div class="intro">
+<div class="page-heading">
 <div class="eyebrow">Open science</div>
 <h1>Tools, software and computable manuscripts</h1>
 <p>Explore cancer data in a web app, run an analysis in a notebook or use the source code and reference datasets to reproduce our work.</p>

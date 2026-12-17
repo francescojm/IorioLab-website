@@ -8,15 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     /* Research-page refinements; the shared stylesheet supplies the site theme. */
-    .research-page .nav-wrap { position: relative; background: var(--paper, #f6f6f5); }
-    .research-page .brand { width: 138px; }
-    .research-page .page-hero { padding: 65px 0 65px; }
-    .research-page .page-hero .eyebrow { margin-bottom: 20px; }
-    .research-page .page-hero .display { font-size: clamp(3rem, 6.2vw, 6.2rem); line-height: 1.02; }
-    .research-page .page-hero .lede { max-width: 830px; }
-    .research-page .nav-links [aria-disabled="true"] { cursor: default; }
-    .research-page .nav-links [aria-disabled="true"]::after { display: none; }
-    .research-page .nav-links [aria-current="page"] { color: var(--teal-deep, #2b9093); }
+    .research-page .page-hero { padding-bottom: 65px; }
     .research-page a:focus-visible { outline: 2px solid #2b9093; outline-offset: 5px; }
     .research-page .research-section { padding: 0 0 80px; }
     .research-page .research-section-heading { border-top: 1px solid var(--line, #ded9d7); padding-top: 30px; }
@@ -31,16 +23,7 @@
     .research-page .research-link { display: inline-block; font-size: .9rem; font-weight: 600; color: #2b9093; text-decoration: underline; text-underline-offset: 4px; margin-top: 8px; }
     .research-page footer { padding: 30px 0; }
     .research-page .footer-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
-    @media (max-width: 900px) {
-      .research-page .nav { flex-wrap: wrap; gap: 16px; }
-      .research-page .nav-links { display: flex; flex-wrap: wrap; width: 100%; gap: 4px 20px; font-size: .9rem; }
-      .research-page .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
-      .research-page .page-hero { padding-top: 44px; }
-    }
     @media (max-width: 560px) {
-      .research-page .brand { width: 116px; }
-      .research-page .nav-links { gap: 4px 16px; font-size: .85rem; }
-      .research-page .page-hero .display { font-size: clamp(2.5rem, 10.5vw, 3.4rem); line-height: 1.04; }
       .research-page .page-hero { padding-bottom: 44px; }
       .research-page .simple-card { padding: 25px; }
       .research-page .research-section { padding-bottom: 55px; }
@@ -221,10 +204,10 @@ body .site-notice .legacy-link:focus-visible {
   </div>
 </aside>
 -->
-<section class="page-hero"><div class="container">
+<section class="page-hero"><div class="container page-heading">
     <div class="eyebrow">Research</div>
-    <h1 class="display">Learning the rules of cancer vulnerability</h1>
-    <p class="lede">We combine perturbational experiments, functional genomics and machine learning to understand the genes and pathways that sustain cancer cells, and translate these insights into therapeutic hypotheses. Experiments inform our models; models help us decide what to test next.</p>
+    <h1>Learning the rules of cancer vulnerability</h1>
+    <p>We combine perturbational experiments, functional genomics and machine learning to understand the genes and pathways that sustain cancer cells, and translate these insights into therapeutic hypotheses. Experiments inform our models; models help us decide what to test next.</p>
   </div></section>
 <section class="research-section" aria-labelledby="programmes-title"><div class="container"><div class="research-section-heading"><div class="eyebrow">Research programmes</div><h2 class="section-title" id="programmes-title">From perturbation to prediction</h2></div><div class="grid-list"><article class="simple-card" id="depshock"><div class="eyebrow">01 · ERC — DepSHOCK</div><h3>What happens after acute inactivation of a genetic dependency?</h3><p>We extend the concept of oncogenic shock to cancer dependency genes: genes whose loss compromises cancer-cell survival. Our hypothesis is that the resulting imbalance between survival and death signals leaves a measurable transcriptional footprint that reveals the pathways sustaining each dependency.</p><p>We combine longitudinal perturbational profiling at bulk and single-cell resolution with statistical methods and unsupervised machine learning to separate shared responses from dependency-specific programmes. We investigate whether these DepSHOCK signatures can provide mechanistically grounded therapeutic markers, predictive tools and clues for combination therapies.</p><div class="research-logos"><img src="research-assets/depshock.png" alt="DepSHOCK" width="320" height="320" loading="lazy" decoding="async" class=""><img src="research-assets/erc.png" alt="European Research Council" width="331" height="285" loading="lazy" decoding="async" class=""></div></article>
 <article class="simple-card" id="vus"><div class="eyebrow">02 · CRISPR-VUS / DAM</div><h3>Turning cancer variation into functional evidence</h3><p>Large-scale functional maps connect variants of uncertain significance to cancer dependencies, molecular context and therapeutic hypotheses. We use functional evidence to investigate how cancer variation shapes the dependencies of tumour cells.</p>

@@ -17,8 +17,6 @@
 }
 
 /* Under-construction homepage */
-.nav-wrap { position: relative; background: #F6F6F5; }
-.brand { width: 138px; }
 .site-notice { background: #dff3f2; color: #2d292a; border-top: 1px solid #c5e4e2; border-bottom: 1px solid #c5e4e2; padding: 26px 0; }
 .site-notice-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .site-notice strong { display: block; font-size: 1.12rem; font-weight: 600; }
@@ -30,24 +28,21 @@
 @media (max-width: 700px) {
   .site-notice-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
 }
-@media (max-width: 560px) { .brand { width: 116px; } }
 
 .lab-photo { display: block; width: 100%; height: auto; border-radius: var(--radius, 24px); }
 
-/* Bring the hero closer to the construction notice. */
-.hero.hero-with-bg {
-  min-height: 0;
-  padding-top: 48px;
-  align-items: flex-start;
+.hero.hero-with-bg { min-height: 0; padding-top: 0; align-items: flex-start; }
+.hero .page-heading { max-width: 760px; padding-bottom: 54px; position: relative; z-index: 1; }
+.hero .page-heading > p { max-width: 690px; }
+@media (min-width: 901px) {
+  .hero .page-heading { max-width: min(49vw, 760px); }
+  .hero.hero-with-bg::before {
+    background: linear-gradient(90deg, #f6f6f5 0 42%, rgba(246,246,245,.92) 49%, transparent 66%);
+  }
 }
-.hero.hero-with-bg .hero-copy { padding-top: 0; }
 @media (min-width: 901px) {
   .hero.hero-with-bg .hero-bg { top: 48px !important; }
 }
-@media (max-width: 560px) {
-  .hero.hero-with-bg { padding-top: 32px; }
-}
-
 /* Keep the decorative wells in their own space below the copy. */
 .card.crispr-card { isolation: isolate; padding-bottom: 210px; }
 .card.crispr-card > .eyebrow,
@@ -79,7 +74,7 @@
     opacity: 0.8;
   }
 
-  .hero.hero-with-bg .hero-copy {
+  .hero.hero-with-bg .page-heading {
     padding-bottom: 340px;
   }
 
@@ -95,19 +90,10 @@
     height: 260px;
   }
 
-  .hero.hero-with-bg .hero-copy {
+  .hero.hero-with-bg .page-heading {
     padding-bottom: 280px;
   }
 }
-
-/* Slightly smaller headline on mobile */
-@media (max-width: 560px) {
-  .hero.hero-with-bg .display {
-    font-size: clamp(2.5rem, 10.5vw, 3.4rem);
-    line-height: 1.04;
-  }
-}
-
 
 .card.large {
   padding-bottom: 230px;
@@ -158,29 +144,9 @@
 }
 
 
-/* Responsive navigation and paired card illustrations. */
+/* Paired card illustrations. */
 .card-visuals { display: contents; }
-.nav-links [aria-disabled="true"] { cursor: default; }
-.nav-links [aria-disabled="true"]::after { display: none; }
-.nav-links a:focus-visible { outline: 2px solid #2b9093; outline-offset: 5px; }
-
 @media (max-width: 900px) {
-  .nav-wrap .nav { flex-wrap: wrap; gap: 16px; }
-  .nav-wrap .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    width: 100%;
-    gap: 4px 20px;
-    font-size: .9rem;
-  }
-  .nav-wrap .nav-links > a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .nav-wrap .menu-btn { display: none; }
-
   .card.large, .card.crispr-card { padding-bottom: 32px; }
   .card .card-visuals {
     display: grid;
@@ -223,7 +189,6 @@
   }
 }
 @media (max-width: 560px) {
-  .nav-wrap .nav-links { gap: 4px 16px; font-size: .85rem; }
   .card.large, .card.crispr-card { padding-bottom: 25px; }
 }
 
@@ -254,9 +219,9 @@
   </div>
 </aside>
 -->
-<section class="hero hero-with-bg"><div class="hero-bg" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy">
-  <div class="eyebrow">Predictive Perturbational Biology</div><h1 class="display">From cancer vulnerabilities to therapeutic targets</h1>
-  <p class="lede">We combine functional genomics, multi-omics and machine learning to understand how cancer cells respond to genetic and pharmacological perturbations, and to predict vulnerabilities that can be exploited therapeutically.</p></div></div>
+<section class="hero hero-with-bg"><div class="hero-bg" aria-hidden="true"></div><div class="container hero-grid"><div class="page-heading">
+  <div class="eyebrow">Predictive Perturbational Biology</div><h1>From cancer vulnerabilities to therapeutic targets</h1>
+  <p>We combine functional genomics, multi-omics and machine learning to understand how cancer cells respond to genetic and pharmacological perturbations, and to predict vulnerabilities that can be exploited therapeutically.</p></div></div>
   <div class="hero-index"><div class="container"><span>Functional genomics · Cancer dependencies · Machine learning</span><span>Human Technopole · Milan</span></div></div></section>
 <section class="thesis"><div class="container"><div class="thesis-head">
   <div><div class="eyebrow">Our approach</div><h2 class="section-title">Perturb, Measure, Predict</h2></div>

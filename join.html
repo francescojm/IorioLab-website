@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     body { background: #f6f6f5; min-height: 100svh; display: flex; flex-direction: column; }
-    .nav-wrap { position: static; }
-    .brand { width: 138px; }
-    .nav-cta[aria-current] { background: var(--ink); color: white; }
-    .nav-cta::after { display: none; }
+    main.container { margin-block: 0; }
     a:focus-visible { outline: 3px solid #197578; outline-offset: 4px; }
 
     .join-intro {
@@ -23,10 +20,8 @@
       margin-top: clamp(18px, 2.5vw, 36px);
     }
     .join-copy { padding: clamp(32px, 4vw, 56px); align-self: center; }
-    .join-copy .eyebrow { color: #176f72; margin-bottom: 16px; }
-    .join-copy .display { font-size: clamp(2.6rem, 4.65vw, 4.15rem); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
     .join-copy p { margin: 10px 0 0; color: #41494a; font-size: 1.075rem; line-height: 1.55; text-wrap: pretty; }
-    .join-copy .vacancies { margin-top: 28px; color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+    .join-copy .vacancies { margin-top: 0; color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
     .careers-link { margin-top: 26px; gap: 16px; padding: 14px 22px; }
     .careers-link:hover { background: #175f62; border-color: #175f62; }
     .careers-link svg { flex: none; }
@@ -43,26 +38,17 @@
     footer { margin-top: auto; padding: 30px 0; }
     .footer-bottom { margin: 0; padding: 0; border: 0; }
     @media (max-width: 900px) {
-      .nav { flex-wrap: wrap; gap: 16px; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .9rem; }
-      .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
       .join-intro { grid-template-columns: 1fr; }
       .join-photo { height: auto; }
     }
     @media (max-width: 650px) {
       .lab-info { grid-template-columns: 1fr; }
-      .brand { width: 116px; }
-      .nav-links { gap: 4px 16px; font-size: .85rem; }
       .join-copy { padding: 30px clamp(18px, 6vw, 32px); }
-      .join-copy .display { font-size: clamp(2rem, 9.5vw, 3rem); }
       .join-copy p { font-size: 1rem; }
-      .join-copy .vacancies { font-size: 1.125rem; margin-top: 20px; }
+      .join-copy .vacancies { font-size: 1.125rem; }
       .careers-link { margin-top: 22px; font-size: .875rem; gap: 10px; padding: 13px 15px; }
     }
     @media (max-width: 490px) {
-      .nav-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; }
-      .nav-links a { justify-self: start; }
-      .nav-links a:nth-child(3n) { justify-self: end; }
       .careers-link { width: 100%; justify-content: center; text-align: center; padding-inline: 8px; gap: 8px; font-size: .875rem; }
     }
     @media (max-width: 374px) {
@@ -85,10 +71,12 @@
   </div>
 </header>
 <main class="container">
+  <div class="page-heading">
+    <div class="eyebrow">Human Technopole · Milan</div>
+    <h1 id="join-title">Join the Iorio Lab</h1>
+  </div>
   <section class="join-intro" aria-labelledby="join-title">
     <div class="join-copy">
-      <div class="eyebrow">Human Technopole · Milan</div>
-      <h1 class="display" id="join-title">Join the Iorio Lab</h1>
       <p class="vacancies">We have no vacancies at the moment.</p>
       <p>Please keep an eye on this page and Human Technopole’s careers page for future openings.</p>
       <a class="btn primary careers-link" href="https://humantechnopole.it/en/careers/">
