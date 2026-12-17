@@ -1,1 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resources — Iorio Lab</title><link rel="stylesheet" href="styles.css"></head><body><header class="nav-wrap scrolled"><div class="container nav"><a class="brand" href="index.html"><img src="assets/ioriolab-logo.svg" alt="Iorio Lab"></a><nav class="nav-links"><a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="resources.html">Resources</a><a href="news.html">News</a><a class="nav-cta" href="join.html">Join us</a></nav><button class="menu-btn" aria-label="Menu">☰</button></div></header><main><section class="page-hero"><div class="container"><div class="eyebrow">Resources</div><h1 class="display">Methods should travel further than papers.</h1><p class="lede">Software, interactive resources, datasets and analytical frameworks developed by the lab.</p></div></section><section class="page-content"><div class="container grid-list"><article class="simple-card"><div class="eyebrow">Software</div><h3>CRISPRcleanR</h3><p>Correction of gene-independent responses in CRISPR-Cas9 screening data.</p></article><article class="simple-card"><div class="eyebrow">Method</div><h3>ADaM</h3><p>Identification and classification of context-specific cancer dependencies.</p></article><article class="simple-card"><div class="eyebrow">Interactive resource</div><h3>CRISPR-VUS / DAM</h3><p>A home for variant-level functional evidence and associated analyses.</p></article><article class="simple-card"><div class="eyebrow">Consortia</div><h3>PRECISE · EuroDepMap</h3><p>Collaborative resources and outputs connecting cancer dependency mapping to prediction.</p></article></div></section></main><footer><div class="container"><div class="footer-bottom"><span>© 2026 Iorio Lab</span><span>Human Technopole · Milan</span></div></div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — Iorio Lab</title>
+<meta name="description" content="Our dashboard or web-apps, software, benchmarks, datasets and computable manuscripts for cancer research.">
+<link rel="stylesheet" href="styles.css">
+<style>.site-notice { background: #dff3f2; color: #2d292a; border-top: 1px solid #c5e4e2; border-bottom: 1px solid #c5e4e2; padding: 26px 0; }
+.site-notice-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.site-notice strong { display: block; font-size: 1.12rem; font-weight: 600; }
+.site-notice p { margin: 6px 0 0; font-size: .95rem; }
+.legacy-link { display: inline-flex; align-items: center; gap: 14px; flex-shrink: 0; padding: 13px 20px; border: 1px solid #2d292a; border-radius: 999px; font-size: .95rem; font-weight: 600; }
+.legacy-link:hover { background: #2d292a; color: #fff; }
+.legacy-link:focus-visible { outline: 3px solid #2b9093; outline-offset: 5px; }
+.footer-grid { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .site-notice-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
+}
+@media (max-width: 560px) { .brand { width: 116px; } }
+
+
+body { background:#f6f6f5 }
+.nav-wrap { position:static; background:inherit }
+.brand { width:138px }
+.nav-links [aria-current] { text-decoration:underline; text-decoration-color:#2b9093; text-underline-offset:6px }
+.nav-links [aria-disabled]::after { display:none }
+a:focus-visible { outline:3px solid #197578; outline-offset:4px }
+.intro { padding:clamp(38px,5vw,76px) 0 0 }
+.intro h1 { font-size:clamp(2.5rem,5vw,4.8rem); line-height:1.04; letter-spacing:-.055em; font-weight:550; margin:16px 0 22px; max-width:22ch; text-wrap:balance }
+.intro p { font-size:clamp(1rem,1.35vw,1.25rem); color:#51494a; max-width:66ch }
+.jump, .actions, .partners { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px }
+.jump { margin-top:28px }
+.jump a,.actions a { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #dadbd7; border-radius:24px; font-size:.87rem; font-weight:500; line-height:1.35; min-height:42px }
+.jump a { background:#dff3f2; border-color:transparent; color:#155f61 }
+.jump a:after { content:'↓' }
+.collection { padding-top:clamp(38px,5vw,68px) }
+.collection h2 { margin:0 0 22px; font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.12; letter-spacing:-.04em; font-weight:540 }
+.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.tool { display:flex; flex-direction:column; background:white; border:1px solid #e6e5e1; border-radius:22px; padding:clamp(21px,2.2vw,32px); scroll-margin-top:24px }
+.mark { height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:22px }
+.mark img { max-height:100%; max-width:90%; width:auto; height:100%; object-fit:contain }
+.tool h3 { font-size:1.5rem; font-weight:560; margin:0; letter-spacing:-.035em; line-height:1.17 }
+.tool p { color:#564f50; line-height:1.55; margin:12px 0 24px }
+.actions { margin-top:auto; padding-top:20px; border-top:1px solid #eeecea; gap:8px }
+.actions a { padding:9px 12px; font-size:.82rem }
+.actions img { height:17px; width:auto; max-width:36px; object-fit:contain }
+.actions .launch { background:#245e60; color:white; border-color:transparent }
+.actions a:hover,.jump a:hover { background:#d1eeeb; color:#163d3e }
+.partners { border-top:1px solid #ded9d7; padding:30px 0 50px; margin-top:50px; gap:20px 30px }
+.partners img { width:156px }
+.partners a { text-decoration:underline; text-underline-offset:4px }
+footer { padding:32px 0 }
+.footer-bottom { margin:0; padding:0; border:0 }
+@media(max-width:960px){
+ .nav,.nav-links { display:flex; flex-wrap:wrap; gap:10px 18px }
+ .nav-links { font-size:.86rem }
+ .catalog { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .tool:last-child:nth-child(odd) { grid-column:1/-1 }
+}
+@media(max-width:650px){
+ .catalog { grid-template-columns:1fr }
+ .mark { height:86px }
+ .jump { gap:8px }
+ .jump a { font-size:.8rem; padding:9px 11px }
+ .intro h1 { font-size:clamp(2rem,9vw,3rem) }
+ .partners { align-items:flex-start; flex-direction:column }
+}
+</style></head><body>
+<header class="nav-wrap">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="assets/ioriolab-logo.svg" alt="Iorio Lab">
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="research.html">Research</a>
+      <a href="people.html">People</a>
+      <a href="publications.html">Publications</a>
+      <a href="resources.html" aria-current="page">Resources</a>
+      <a href="news.html">News</a>
+      <a role="link" aria-disabled="true" class="nav-cta">Join us</a>
+    </nav>
+  </div>
+</header>
+<main><aside class="site-notice" aria-label="Website under construction">
+  <div class="container site-notice-inner">
+    <div><strong>Our new website is under construction.</strong><p>For information about our research, people and publications, visit our legacy website.</p></div>
+    <a class="legacy-link" href="https://sites.google.com/view/ioriolab/home">Visit our legacy website <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
+<div class="container">
+<div class="intro">
+<div class="eyebrow">Open science</div>
+<h1>Tools, data and computable manuscripts</h1>
+<p>Explore cancer data in a web app, run an analysis in a notebook or use the source code and reference datasets to reproduce our work.</p>
+<nav class="jump" aria-label="Browse resources"><a href="#apps">Web apps</a><a href="#software">Software and notebooks</a><a href="#benchmarks">Benchmarks</a></nav>
+</div>
+<section class="collection" id="apps"><h2>Web apps</h2><div class="catalog ">
+<article class="tool" id="crisprcleanr"><div class="mark"><img src="resource-assets/crisprcleanr.svg" alt=""></div><h3>CRISPRcleanR</h3><p>Prepare CRISPR knockout screen data for analysis and correct for gene-independent effects of Cas9 targeting.</p><div class="actions">
+<a class="launch" href="https://crisprcleanr-webapp.fht.org" aria-label="CRISPRcleanR — Open app ↗">Open app ↗</a>
+<a class="source" href="https://github.com/francescojm/CRISPRcleanR" aria-label="CRISPRcleanR — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://www.cell.com/cell-reports-methods/fulltext/S2667-2375(22)00275-2" aria-label="CRISPRcleanR — Web app paper"><img src="resource-assets/paper.svg" alt="">Web app paper</a>
+<a class="source" href="https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-018-4989-y" aria-label="CRISPRcleanR — Method paper"><img src="resource-assets/paper.svg" alt="">Method paper</a></div></article>
+<article class="tool" id="cellector"><div class="mark"><img src="resource-assets/cellector.webp" alt=""></div><h3>CELLector</h3><p>Use patient tumour genomics to select cancer models and explore candidate drugs and targets.</p><div class="actions">
+<a class="launch" href="https://ot-cellector.shinyapps.io/CELLector_App/" aria-label="CELLector — Shiny app ↗"><img src="resource-assets/shiny.webp" alt="">Shiny app ↗</a>
+<a class="source" href="https://github.com/francescojm/CELLector" aria-label="CELLector — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30150-2" aria-label="CELLector — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article>
+<article class="tool" id="crispr-vus"><div class="mark"><img src="resource-assets/crispr-vus.svg" alt=""></div><h3>CRISPR-VUS</h3><p>Explore mutations associated with cancer dependencies across genome-wide CRISPR screens.</p><div class="actions">
+<a class="launch" href="https://vus-portal.fht.org/app/" aria-label="CRISPR-VUS — Open portal ↗">Open portal ↗</a>
+<a class="source" href="https://github.com/francescojm/CRISPR-VUS" aria-label="CRISPR-VUS — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://colab.research.google.com/drive/1PkduxjbHQH4zZxk3g69LWQUGL_jsL-aq?usp=sharing" aria-label="CRISPR-VUS — Colab notebook"><img src="resource-assets/colab.svg" alt="">Colab notebook</a>
+<a class="source" href="https://www.biorxiv.org/content/10.64898/2026.01.20.700565v1" aria-label="CRISPR-VUS — Preprint"><img src="resource-assets/paper.svg" alt="">Preprint</a></div></article></div></section>
+<section class="collection" id="software"><h2>Software and notebooks</h2><div class="catalog ">
+<article class="tool" id="core"><div class="mark"><img src="resource-assets/core.webp" alt=""></div><h3>coRe</h3><p>Identify core fitness genes by analysing multiple genome-wide CRISPR screens together.</p><div class="actions">
+<a class="source" href="https://github.com/DepMap-Analytics/CoRe" aria-label="coRe — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://colab.research.google.com/github/DepMap-Analytics/CoRe/blob/master/notebooks/CoRe_Benchmarking.ipynb" aria-label="coRe — Colab notebook"><img src="resource-assets/colab.svg" alt="">Colab notebook</a>
+<a class="source" href="https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-021-08129-5" aria-label="coRe — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article>
+<article class="tool" id="mintes"><div class="mark"><img src="resource-assets/mintes.webp" alt=""></div><h3>MinTEs</h3><p>Use reduced gene sets to analyse CRISPR fitness screens when screening capacity is limited.</p><div class="actions">
+<a class="source" href="https://github.com/AleVin1995/MinTEs" aria-label="MinTEs — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://colab.research.google.com/github/AleVin1995/MinTEs/blob/master/notebooks/Summary_Colab.ipynb" aria-label="MinTEs — Colab notebook"><img src="resource-assets/colab.svg" alt="">Colab notebook</a>
+<a class="source" href="https://www.cell.com/cell-reports/fulltext/S2211-1247(22)00954-8?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS2211124722009548%3Fshowall%3Dtrue" aria-label="MinTEs — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article>
+<article class="tool" id="cesta"><div class="mark"><img src="resource-assets/cesta.webp" alt=""></div><h3>CeSta</h3><p>Predict cetuximab sensitivity in colorectal cancer patient-derived xenografts using baseline multi-omic profiles.</p><div class="actions">
+<a class="source" href="https://bitbucket.org/uperron/cesta_pdx/src/master/" aria-label="CeSta — CeSta code"><img src="resource-assets/bitbucket.svg" alt="">CeSta code</a>
+<a class="source" href="https://bitbucket.org/uperron/ircc-pdx_exploration/src/master/" aria-label="CeSta — PDX analysis"><img src="resource-assets/bitbucket.svg" alt="">PDX analysis</a>
+<a class="source" href="https://www.nature.com/articles/s41467-024-53163-y" aria-label="CeSta — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article></div></section>
+<section class="collection" id="benchmarks"><h2>Benchmarks</h2><div class="catalog pair">
+<article class="tool" id="ht-29"><div class="mark"><img src="resource-assets/ht-29.webp" alt=""></div><h3>HT-29 Benchmark</h3><p>Assess the quality of CRISPR screens with an R package and a reference dataset for the HT-29 cell line.</p><div class="actions">
+<a class="source" href="https://github.com/DepMap-Analytics/HT29benchmark" aria-label="HT-29 Benchmark — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://figshare.com/articles/dataset/HT29_reference_dataset/20480544" aria-label="HT-29 Benchmark — Figshare data"><img src="resource-assets/figshare.webp" alt="">Figshare data</a>
+<a class="source" href="https://www.liebertpub.com/doi/10.1089/crispr.2023.0040" aria-label="HT-29 Benchmark — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article>
+<article class="tool" id="bias-benchmark"><div class="mark"><img src="resource-assets/bias-benchmark.webp" alt=""></div><h3>Structural Bias Benchmark</h3><p>Compare methods for correcting systematic biases in CRISPR screening data, including biases of unknown origin.</p><div class="actions">
+<a class="source" href="https://github.com/AleVin1995/Structural_bias_benchmark/tree/master" aria-label="Structural Bias Benchmark — GitHub"><img src="resource-assets/github.svg" alt="">GitHub</a>
+<a class="source" href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-024-03336-1" aria-label="Structural Bias Benchmark — Paper"><img src="resource-assets/paper.svg" alt="">Paper</a></div></article></div></section>
+<div class="partners">
+<a href="https://humantechnopole.it/en/research-groups/iorio-group/"><img src="resource-assets/ht.svg" alt="Iorio Group at Human Technopole"></a>
+<a href="https://groups-dashboards.fht.org/iorio/">Original Iorio Group dashboard ↗</a>
+<a href="https://groups-dashboards.fht.org/">All HT group dashboards ↗</a>
+</div></div></main>
+<footer><div class="container footer-bottom"><span>© 2026 Iorio Lab</span><span>Human Technopole · Milan</span></div></footer>
+</body></html>
