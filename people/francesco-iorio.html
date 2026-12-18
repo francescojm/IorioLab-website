@@ -1,4 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Francesco Iorio — Iorio Lab</title><link rel="stylesheet" href="../styles.css"></head><body data-person="francesco-iorio"><header class="nav-wrap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Francesco Iorio — Iorio Lab</title><link rel="stylesheet" href="../styles.css">
+<style>
+  .gig-photo { margin: 0; min-width: 0; }
+  .gig-photo .profile-photo { position: static; height: auto; }
+  .gig-photo figcaption {
+    margin: 14px auto 0;
+    max-width: 74ch;
+    padding: 0 clamp(17px, 2vw, 32px);
+    font-size: .9rem;
+    line-height: 1.55;
+    color: #5f5858;
+    text-wrap: pretty;
+  }
+  .gig-photo strong { color: var(--ink); white-space: nowrap; }
+  @media (min-width: 901px) and (min-height: 600px) {
+    .gig-photo { position: sticky; top: 24px; }
+    .gig-photo img { max-height: calc(100vh - 160px); }
+  }
+</style>
+</head><body data-person="francesco-iorio"><header class="nav-wrap">
   <div class="container nav">
     <a class="brand" href="../index.html">
       <img src="../assets/ioriolab-logo.svg" alt="Iorio Lab home">
@@ -20,7 +39,14 @@
     <p id="profile-role" class="profile-role"></p>
   </div>
   <div class="profile-layout">
-    <div id="profile-media" class="profile-photo"></div>
+    <figure class="gig-photo">
+      <div id="profile-media" class="profile-photo"></div>
+      <figcaption>
+        2025 gig of <strong>77.2 Heat</strong>, Human Technopole’s resident band, with Francesco as lead singer
+        and President Gianmario Verona and Nicola Pirastu (Senior Manager at the Centre for Population and Medical Genomics)
+        on rhythm and lead guitar, respectively.
+      </figcaption>
+    </figure>
     <article class="profile-copy"><div id="profile-bio" class="bio"></div></article>
   </div>
 </main><footer><div class="container people-footer"><span>© 2026 Iorio Lab</span><span>Human Technopole · Milan</span></div></footer><script src="../profile.js"></script></body></html>

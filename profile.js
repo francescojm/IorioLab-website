@@ -2,13 +2,13 @@ const profiles={
   "francesco-iorio":{
     name:"Francesco Iorio",role:"Senior Research Group Leader",image:"francesco-iorio-stage.png",
     imageAlt:"Francesco Iorio performing on stage with two other musicians under blue lights",
+    email:"francesco.iorio[at]fht.org",
     bio:[
       "Francesco Iorio leads an interdisciplinary group at Human Technopole’s Centre for Computational Biology in Milan, Italy. His team combines computational biology with experimental functional genomics to understand why certain tumours depend on particular genes and how those dependencies can reveal new therapeutic targets.",
       "After earning a PhD in Computer Science, Francesco spent nearly a decade at EMBL’s European Bioinformatics Institute (EMBL–EBI) and the Wellcome Sanger Institute in Cambridge, UK. At Sanger, he led the Cancer Dependency Map Analytics Team.",
       "He helped build some of the largest international resources for cancer dependency mapping and pharmacogenomics. He also pioneered computational methods to interpret genome-wide CRISPR screens, prioritise therapeutic targets and predict drug response.",
-      "With support from an ERC Consolidator Grant and other competitive funding, Francesco brought experimental and computational research together in his lab in 2024. The team now combines large-scale CRISPR screens with multi-omics data and machine learning to identify the genetic and molecular factors that shape cancer vulnerabilities, treatment response and drug resistance.",
+      "In 2024, supported by an ERC Consolidator Grant and other competitive funding, Francesco completed the transition of his research group from a purely computational setting to an integrated wet- and dry-lab model. The team now combines large-scale CRISPR screens with multi-omics data and machine learning to identify the genetic and molecular factors that shape cancer vulnerabilities, treatment response and drug resistance.",
       "Francesco is a founder of PRECISE, a pan-European consortium working to predict cancer vulnerabilities. He serves on its Leadership Board and leads its scientific activities at Human Technopole. He is also a founding member of the Virtual Evolving Cancer Cell (VEC3) consortium and the founder and organiser of the European Cancer Dependency Map Symposium.",
-      "His 84 peer-reviewed publications include articles in Nature, Cell, Nature Genetics and Cancer Cell. Together, they have received more than 27,000 citations.",
       "His long-term goal is to make predictive functional genomics a foundation for precision oncology and accelerate the discovery and development of new cancer therapies."
     ],
     links:[
@@ -54,9 +54,34 @@ if(profile){
   const bio=document.querySelector("#profile-bio");
   profile.bio.forEach(text=>{
     const p=document.createElement("p");
-    p.textContent=text;
+    if (slug === "francesco-iorio") {
+      const sites = { PRECISE: "https://precise-eu.org/", VEC3: "https://virtualcancer.fht.org/" };
+      for (const part of text.split(/\b(PRECISE|VEC3)\b/)) {
+        if (!Object.prototype.hasOwnProperty.call(sites, part)) {
+          p.append(part);
+          continue;
+        }
+        const link = document.createElement("a");
+        link.href = sites[part];
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = part;
+        link.style.textDecoration = "underline";
+        p.append(link);
+      }
+    } else {
+      p.textContent = text;
+    }
     bio.appendChild(p);
   });
+  if(profile.email){
+    const contact=document.createElement("p");
+    const label=document.createElement("span");
+    label.className="eyebrow";
+    label.textContent="Contact";
+    contact.append(label,document.createElement("br"),profile.email);
+    bio.appendChild(contact);
+  }
   if(profile.links?.length){
     const links=document.createElement("nav");
     links.className="hero-actions";
