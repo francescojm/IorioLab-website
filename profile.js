@@ -1,6 +1,7 @@
 const profiles={
   "francesco-iorio":{
-    name:"Francesco Iorio",role:"Senior Research Group Leader",image:"francesco-iorio-full.jpg",
+    name:"Francesco Iorio",role:"Senior Research Group Leader",image:"francesco-iorio-stage.png",
+    imageAlt:"Francesco Iorio performing on stage with two other musicians under blue lights",
     bio:[
       "Francesco Iorio leads an interdisciplinary group at Human Technopole’s Centre for Computational Biology in Milan, Italy. His team combines computational biology with experimental functional genomics to understand why certain tumours depend on particular genes and how those dependencies can reveal new therapeutic targets.",
       "After earning a PhD in Computer Science, Francesco spent nearly a decade at EMBL’s European Bioinformatics Institute (EMBL–EBI) and the Wellcome Sanger Institute in Cambridge, UK. At Sanger, he led the Cancer Dependency Map Analytics Team.",
@@ -40,7 +41,7 @@ if(profile){
   if(profile.image){
     const img=document.createElement("img");
     img.src=`../people-assets/${profile.image}`;
-    img.alt=profile.name;
+    img.alt=profile.imageAlt || profile.name;
     media.appendChild(img);
   }else{
     const placeholder=document.createElement("div");
